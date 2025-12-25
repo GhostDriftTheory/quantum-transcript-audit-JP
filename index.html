@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>量子コンピュータを含む適応的確率分布生成器：監査可能性の公理的構成（Axiomatically Auditable Proof Framework）</title>
+    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <style>
+        :root {
+            --bg-color: #fdfdfd;
+            --text-color: #1a1c1e;
+            --accent-color: #000000;
+            --muted-color: #636e72;
+            --border-color: #e2e8f0;
+            --card-bg: #ffffff;
+            --shadow: 0 10px 30px -10px rgba(0,0,0,0.05);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: "Noto Serif JP", serif;
+            line-height: 1.9;
+            color: var(--text-color);
+            background-color: var(--bg-color);
+            padding: 80px 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1000px;
+        }
+
+        /* Header & Typography */
+        header {
+            text-align: center;
+            margin-bottom: 80px;
+            border-bottom: 2px solid var(--accent-color);
+            padding-bottom: 40px;
+        }
+
+        h1 {
+            font-size: 1.85rem; /* 1行に収めるための最適サイズ */
+            font-weight: 800;
+            letter-spacing: -0.01em; /* わずかに詰め */
+            white-space: nowrap; /* 強制1行 */
+            color: #000;
+            margin-bottom: 12px;
+        }
+
+        @media (max-width: 900px) {
+            h1 { font-size: 1.4rem; white-space: normal; } /* モバイルのみ許容 */
+        }
+
+        .en-subtitle {
+            display: block;
+            font-family: "Noto Sans JP", sans-serif;
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: var(--muted-color);
+            text-transform: uppercase;
+            letter-spacing: 0.25em;
+            margin-top: 10px;
+        }
+
+        .abstract {
+            margin: 40px 0;
+            padding: 35px;
+            background-color: #fff;
+            border-left: 1px solid var(--accent-color);
+            font-size: 0.95rem;
+            color: #333;
+            box-shadow: var(--shadow);
+        }
+
+        h2 {
+            font-size: 1.4rem;
+            font-weight: 700;
+            margin: 70px 0 30px;
+            color: #000;
+            display: flex;
+            align-items: center;
+            letter-spacing: 0.05em;
+        }
+        h2::before {
+            content: "";
+            width: 30px;
+            height: 1px;
+            background-color: var(--accent-color);
+            margin-right: 15px;
+        }
+
+        /* Block Styles */
+        .card {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            padding: 35px 45px;
+            margin: 35px 0;
+            border-radius: 2px;
+            box-shadow: var(--shadow);
+            position: relative;
+            transition: transform 0.2s ease;
+        }
+
+        .theorem-title {
+            font-family: "Noto Sans JP", sans-serif;
+            font-weight: 700;
+            display: inline-block;
+            margin-bottom: 20px;
+            padding: 2px 0;
+            border-bottom: 2px solid #000;
+            font-size: 0.85rem;
+            color: #000;
+            letter-spacing: 0.1em;
+        }
+
+        .proof {
+            margin-top: 20px;
+            padding: 20px 0 0 25px;
+            border-left: 1px solid #ddd;
+            font-style: italic;
+            color: #555;
+            font-size: 0.9rem;
+        }
+        .proof::before {
+            content: "Proof.";
+            font-weight: bold;
+            font-style: normal;
+            margin-right: 12px;
+            color: #000;
+        }
+        .qed {
+            text-align: right;
+            font-weight: bold;
+            display: block;
+            margin-top: 5px;
+        }
+
+        /* References */
+        .reference-section {
+            margin-top: 100px;
+            border-top: 1px solid var(--border-color);
+            padding-top: 50px;
+        }
+        .ref-intro {
+            font-size: 0.9rem;
+            color: var(--muted-color);
+            margin-bottom: 40px;
+        }
+        .ref-category-title {
+            font-family: "Noto Sans JP", sans-serif;
+            font-size: 1rem;
+            font-weight: 800;
+            margin: 40px 0 20px;
+            color: #000;
+            text-transform: uppercase;
+        }
+        .ref-list { list-style: none; }
+        .ref-item {
+            margin-bottom: 25px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #f2f2f2;
+        }
+        .ref-author { font-weight: bold; color: #111; font-size: 0.95rem; }
+        .ref-title { font-style: italic; color: #333; }
+        .ref-desc {
+            display: block;
+            font-size: 0.85rem;
+            color: var(--muted-color);
+            margin-top: 6px;
+        }
+
+        /* Disclaimer & Footer */
+        .disclaimer-box {
+            margin-top: 100px;
+            padding: 40px;
+            background-color: #000;
+            color: #fff;
+            font-size: 0.9rem;
+            letter-spacing: 0.02em;
+        }
+        .disclaimer-title {
+            font-weight: 800;
+            margin-bottom: 15px;
+            display: block;
+            font-size: 0.95rem;
+            letter-spacing: 0.15em;
+        }
+
+        .footer-nav {
+            margin-top: 80px;
+            text-align: center;
+        }
+        .back-button {
+            display: inline-block;
+            padding: 18px 50px;
+            color: #000;
+            border: 1px solid #000;
+            text-decoration: none;
+            font-family: "Noto Sans JP", sans-serif;
+            font-weight: 700;
+            font-size: 0.85rem;
+            transition: all 0.3s cubic-bezier(0.165, 0.84, 0.44, 1);
+            letter-spacing: 0.2em;
+        }
+        .back-button:hover {
+            background-color: #000;
+            color: #fff;
+        }
+
+        /* Math rendering tweak */
+        .math-display { margin: 20px 0; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>量子コンピュータの出力を「確率分布生成」として監査可能にする公理的構成</h1>
+        <span class="en-subtitle">An Axiomatic Framework for Auditing Quantum-Generated Distributions</span>
+    </header>
+
+    <div class="abstract">
+        <strong>Abstract:</strong>
+        本稿は、量子コンピュータの実行ログ（transcript）を「適応的に生成される確率分布」とみなし、
+        (i) 測度論（Ionescu–Tulcea によるパス測度の存在一意）、
+        (ii) マルチンゲール評価（Doob 分解＋Azuma–Hoeffding による有限標本保証）、
+        (iii) 情報論下界（適応 transcript に対する Le Cam 型下界）
+        により、<u>監査として確実に言える保証（上界）と、どんな方式でも避けられない限界（下界）</u>を
+        1つの形式で提示する。
+        本稿は「量子が常に最適／唯一」とは主張しないが、<u>量子計算が“確率分布生成器”として振る舞うこと</u>、
+        ならびにその出力に対して<u>監査可能な誤差保証と不可避な下界が与えられること</u>を公理的に固定する。
+    </div>
+
+    <h2>1. 測度論的構成</h2>
+
+    <div class="card axiom">
+        <span class="theorem-title">Axiom A1: 標準Borel空間</span>
+        観測値空間 $(\mathcal{X}, \mathcal{B})$ は標準Borel空間（Standard Borel Space）であるとする。これにより、正則条件付き確率の存在が保証される。
+    </div>
+
+    <div class="card axiom">
+        <span class="theorem-title">Axiom A2: 量子実装 → 古典確率核への射影可能性</span>
+        量子計算（量子回路・量子チャネル・量子測定を含む任意の量子実装）により生成される各ステップの観測 $X_i$
+        は、履歴 $x_{<i}$ と制御パラメータ $\theta$ に条件づけた確率核
+        $$K_i(\cdot\mid x_{<i},\theta)\in\Delta(\mathcal{X})$$
+        を誘導する。さらに任意の可測集合 $A\in\mathcal{B}$ について
+        $$(x_{<i},\theta)\mapsto K_i(A\mid x_{<i},\theta)$$
+        は可測である（すなわち古典確率核として扱える）。
+    </div>
+
+    <div class="card definition">
+        <span class="theorem-title">Definition 1.1: 適応的方策と確率核</span>
+        <ul>
+            <li><strong>履歴:</strong> $x_{< i} := (x_1, \dots, x_{i-1}) \in \mathcal{X}^{i-1}$。</li>
+            <li><strong>方策（Policy） $\pi$:</strong> 可測写像の列 $\pi_i: \mathcal{X}^{i-1} \to \Theta$。</li>
+            <li><strong>確率核（Probability Kernel） $K_i$:</strong> 写像 $K_i: \mathcal{X}^{i-1} \times \Theta \to \Delta(\mathcal{X})$ であり、任意の $A$ に対し $x_{< i} \mapsto K_i(A \mid x_{< i}, \pi_i(x_{< i}))$ は可測であるとする。</li>
+        </ul>
+    </div>
+
+    <div class="card theorem">
+        <span class="theorem-title">Theorem 1: Sampling Representation / Ionescu-Tulcea</span>
+        標準Borel空間 $(\mathcal{X}, \mathcal{B})$ 上の確率核列 $K_i$ と適応的方策 $\pi$ に対し、積空間 $(\mathcal{X}^m, \mathcal{B}^{\otimes m})$ 上に一意な確率測度（Path Measure） $P^\pi$ が存在し、以下の連鎖律を満たす：
+        $$P^\pi(A_1 \times \dots \times A_m) = \int_{A_1} \dots \int_{A_m} \prod_{i=1}^m K_i(dx_i \mid x_{< i}, \pi_i(x_{< i}))$$
+        <div class="proof">
+            Ionescu-Tulceaの定理により測度の存在と一意性は保証される。
+            なお量子実装の場合も、公理 A2 により各ステップは古典確率核 $K_i(\cdot\mid x_{<i},\theta)$ を誘導するため、同様に Ionescu–Tulcea の定理が適用できる。
+            <span class="qed">■</span>
+        </div>
+    </div>
+
+    <h2>2. 推定タスクとLipschitz性</h2>
+
+    <div class="card definition">
+        <span class="theorem-title">Definition U1: TV距離とターゲット</span>
+        TV距離を $d_{TV}(P, Q) := \sup_{A \in \mathcal{B}} |P(A) - Q(A)|$ とする。
+        有界可測関数 $h: \mathcal{X} \to \mathbb{R}$ ($|h| \le 1$) に対し、汎関数を $\mu(P) := \mathbb{E}_{P}[h]$ とする。
+    </div>
+
+    <div class="card definition">
+        <span class="theorem-title">Definition U1'': パラメータ表現</span>
+        パラメータ $\theta$ により参照分布 $P_\theta\in\Delta(\mathcal{X})$ が定まるとする。
+        このとき $\mu(\theta):=\mu(P_\theta)=\mathbb{E}_{P_\theta}[h]$ と定義する。
+    </div>
+
+    <div class="card lemma">
+        <span class="theorem-title">Lemma U1': TV距離に関する期待値差の上界</span>
+        任意の確率測度 $P,Q$ と任意の可測関数 $h:\mathcal{X}\to\mathbb{R}$ が $|h|\le 1$ を満たすとき、
+        $$|\mathbb{E}_{P}[h]-\mathbb{E}_{Q}[h]|\le 2\,d_{TV}(P,Q)$$
+        が成り立つ。
+        <div class="proof">
+            TV距離の双対表示 $d_{TV}(P,Q)=\frac12\sup_{|f|\le 1}|\mathbb{E}_{P}[f]-\mathbb{E}_{Q}[f]|$ より従う。
+            <span class="qed">■</span>
+        </div>
+    </div>
+
+    <h2>3. 有限資源SLAの閉包</h2>
+
+    <div class="card axiom">
+        <span class="theorem-title">Assumption U2-A: 条件付き分布の一様上界</span>
+        理想（参照）分布 $P_{\theta^\ast}$ を固定する。
+        各ステップの条件付き分布を $Q_i(\cdot):=K_i(\cdot\mid \mathcal{F}_{i-1})$ とおく。
+        ある定数 $\gamma\in[0,1]$ が存在して、
+        $$d_{TV}(Q_i, P_{\theta^\ast}) \le \gamma \quad \text{が全ての } i=1,\dots,m \text{ で a.s. 成立する}$$
+        と仮定する。
+    </div>
+
+    <div class="card theorem">
+        <span class="theorem-title">Theorem U2: Doob分解＋Azuma-Hoeffding</span>
+        推定量を $\hat{\mu}_m := \frac{1}{m}\sum_{i=1}^m h(X_i)$ と定義する。
+        $\mathcal{F}_i = \sigma(X_1, \dots, X_i)$ とする。マルチンゲール差分 $\Delta_i := h(X_i) - \mathbb{E}[h(X_i) \mid \mathcal{F}_{i-1}]$ を定義すると、以下のDoob分解が成立する：
+        $$\hat{\mu}_m - \mu(\theta^*) = \frac{1}{m}\sum_{i=1}^m \Delta_i + \frac{1}{m}\sum_{i=1}^m (\mathbb{E}[h(X_i) \mid \mathcal{F}_{i-1}] - \mu(\theta^*))$$
+        ここで $|h| \le 1$ より $|\Delta_i| \le 2$ (a.s.) である。Azuma–Hoeffding の不等式（$|\Delta_i|\le 2$）を適用すると、任意の $\epsilon > 0$ に対し：
+        $$P\left( \left| \frac{1}{m}\sum_{i=1}^m \Delta_i \right| \ge \epsilon \right) \le 2\exp\left( - \frac{m\epsilon^2}{8} \right)$$
+        また、仮定 U2-A のもとで、補題 U1' を $P=Q_i,\,Q=P_{\theta^\ast}$ に適用すると
+        $$\left|\mathbb{E}[h(X_i)\mid\mathcal{F}_{i-1}]-\mu(\theta^\ast)\right|\le 2\,d_{TV}(Q_i,P_{\theta^\ast})\le 2\gamma$$
+        が a.s. 成立する。従ってバイアス項は全体として $2\gamma$ で抑えられる。
+        $$P\left( |\hat{\mu}_m - \mu(\theta^*)| \ge \epsilon + 2\gamma \right) \le 2\exp\left( - \frac{m\epsilon^2}{8} \right)$$
+        これにより、SLA $(\epsilon_{total}, \delta)$ を満たすための条件は $\epsilon_{total} > 2\gamma$ かつ $m \ge \frac{8}{(\epsilon_{total}-2\gamma)^2} \ln \frac{2}{\delta}$ として一意に定まる。
+    </div>
+
+    <h2>4. 情報論的下界と不可避性</h2>
+
+    <div class="card theorem">
+        <span class="theorem-title">Theorem U3: 適応的下界（Le Cam + KL 連鎖）</span>
+        任意の方策 $\pi$ により生成される観測列（transcript） $X_{1:m}$ の分布を $P^\pi_\theta$ とする。
+        以後、パラメータ $\theta$ のもとでのステップ $i$ の確率核を $K_{i,\theta}$ と書く（すなわち $P^\pi_\theta$ は核列 $\{K_{i,\theta}\}_{i=1}^m$ と方策 $\pi$ により誘導される）。
+        
+        2点 $\theta_0,\theta_1$ に対し $\Delta:=|\mu(\theta_0)-\mu(\theta_1)|$ とおく。
+        任意の推定量 $\hat{\mu}$ に対し次が成り立つ：
+        $$ \max_{j\in\{0,1\}} P^\pi_{\theta_j}\!\left(|\hat{\mu}-\mu(\theta_j)|\ge \frac{\Delta}{2}\right)
+           \;\ge\; \frac12\left(1-d_{TV}(P^\pi_{\theta_0},P^\pi_{\theta_1})\right). \tag{U3-1}$$
+        さらに Pinsker の不等式より
+        $$ d_{TV}(P^\pi_{\theta_0},P^\pi_{\theta_1}) \le \sqrt{\frac12\,D_{KL}(P^\pi_{\theta_0}\|P^\pi_{\theta_1})}. \tag{U3-2}$$
+        もし各ステップで絶対連続性が成り立ち、KL 連鎖律
+        $$ D_{KL}(P^\pi_{\theta_0}\|P^\pi_{\theta_1})
+           = \mathbb{E}_{P^\pi_{\theta_0}}\!\left[\sum_{i=1}^m D_{KL}(K_{i,\theta_0}(\cdot\mid \mathcal{F}_{i-1})\|K_{i,\theta_1}(\cdot\mid \mathcal{F}_{i-1}))\right] \tag{U3-3}$$
+        が適用でき、かつ各ステップの条件付きKLが一様に
+        $$D_{KL}(K_{i,\theta_0}(\cdot\mid \mathcal{F}_{i-1})\|K_{i,\theta_1}(\cdot\mid \mathcal{F}_{i-1})) \le \kappa \quad \text{a.s.} \tag{U3-4}$$
+        を満たすなら、(U3-1)(U3-2)より
+        $$ \max_{j\in\{0,1\}} P^\pi_{\theta_j}\!\left(|\hat{\mu}-\mu(\theta_j)|\ge \frac{\Delta}{2}\right)
+           \;\ge\; \frac12\left(1-\sqrt{\frac{m\kappa}{2}}\right). \tag{U3-5}$$
+        従って、誤り確率を $\delta<\frac12$ 未満にすることが可能であるための必要条件として
+        $$ m\kappa \;\ge\; 2(1-2\delta)^2 \tag{U3-NEC}$$
+        が得られる。すなわち、<u>適応的に生成される transcript の監査において、
+        「識別困難度（$\kappa$）と観測回数（$m$）の積」による不可避な制約</u>が存在する。
+        <div class="proof">
+            (U3-1) は Le Cam の二点法による。
+            (U3-2) は Pinsker の不等式による。
+            (U3-3) は適応的確率核の連鎖（chain rule）であり、(U3-4) を仮定すれば $D_{KL}(P^\pi_{\theta_0}\|P^\pi_{\theta_1})\le m\kappa$。
+            これを (U3-1)(U3-2) に代入して (U3-5) を得る。最後に (U3-5) の右辺が $\delta$ 以下となるための必要条件が (U3-NEC) である。
+            <span class="qed">■</span>
+        </div>
+    </div>
+
+    <div class="card lemma">
+        <span class="theorem-title">Note U3-Q: 量子コンピュータへの適用</span>
+        量子コンピュータの実行は、公理 A2 により各ステップで古典確率核 $K_{i,\theta}(\cdot\mid \mathcal{F}_{i-1})$ を誘導する。
+        よって定理 U3 は量子 transcript にそのまま適用できる。
+        さらに量子側で $K_{i,\theta}$ が「量子状態→測定」の形で与えられる場合、
+        測定は情報を増やさない（データ処理不等式）ので、条件付きKLの上界評価を量子相対エントロピー等で上から抑えることができる。
+    </div>
+
+    <h2>5. 結論</h2>
+    
+    <p>
+        以上により、量子コンピュータの実行ログ（transcript）を「適応性確率核列」として扱う最小公理（A1,A2）の下で、
+        (i) 有限標本での誤差保証（U2）と、(ii) 避けられない情報論的下界（U3）を同一の形式で与えた。
+        ここで提示したのは「特定の物理実装の優劣」ではなく、<u>監査として確実に言える“保証”と“限界”を、仮定ごとに切り分けて固定する</u>枠組みである。
+        従って、入力仕様（許容誤差・失敗確率・観測回数・理想分布からの偏差）に対し、何が数学的に保証され、何が原理的に不可能かを、明示的に判定できる。
+    </p>
+
+    <div class="reference-section">
+        <h3>参考文献 / Selected Bibliography</h3>
+        <div class="ref-intro">
+            本監査レポートの証明構造を公理的・測度論的に固定するために、以下の一次文献および標準教科書を理論的支柱として採用した。
+        </div>
+
+        <div class="ref-category-title">A. 測度論・確率核・Ionescu–Tulcea</div>
+        <ul class="ref-list">
+            <li class="ref-item">
+                <span class="ref-author">Olav Kallenberg,</span> <span class="ref-title">Foundations of Modern Probability (Springer, 2021).</span>
+                <span class="ref-desc">公理A1および定理1の理論的支柱。標準Borel空間、正則条件付き確率の標準的参照。</span>
+            </li>
+            <li class="ref-item">
+                <span class="ref-author">D. P. Bertsekas & S. E. Shreve,</span> <span class="ref-title">Stochastic Optimal Control: The Discrete-Time Case.</span>
+                <span class="ref-desc">「確率核列＋方策→パス測度」という制御付き定式化の工学的定番。</span>
+            </li>
+        </ul>
+
+        <div class="ref-category-title">B. マルチンゲール／Doob 分解／Azuma–Hoeffding</div>
+        <ul class="ref-list">
+            <li class="ref-item">
+                <span class="ref-author">Wassily Hoeffding,</span> <span class="ref-title">“Probability inequalities for sums of bounded random variables” (JASA, 1963).</span>
+                <span class="ref-desc">定理U2の指数型評価の原典。定数評価の基礎。</span>
+            </li>
+            <li class="ref-item">
+                <span class="ref-author">Igal Sason,</span> <span class="ref-title">“On refined versions of the Azuma–Hoeffding inequality ...”</span>
+                <span class="ref-desc">Azuma–Hoeffding の精密化。SLA算出の信頼性を担保。</span>
+            </li>
+        </ul>
+
+        <div class="ref-category-title">C. TV距離・Pinsker・情報量</div>
+        <ul class="ref-list">
+            <li class="ref-item">
+                <span class="ref-author">Yury Polyanskiy & Yihong Wu,</span> <span class="ref-title">Information Theory (CUP Draft).</span>
+                <span class="ref-desc">KL・TV・各種不等式を非漸近的視点で整理した現代的参照。</span>
+            </li>
+            <li class="ref-item">
+                <span class="ref-author">Cover & Thomas,</span> <span class="ref-title">Elements of Information Theory (2nd ed.).</span>
+                <span class="ref-desc">情報理論の標準書。</span>
+            </li>
+        </ul>
+
+        <div class="ref-category-title">D. Le Cam 下界・適応的 transcript</div>
+        <ul class="ref-list">
+            <li class="ref-item">
+                <span class="ref-author">Lucien Le Cam,</span> <span class="ref-title">Asymptotic Methods in Statistical Decision Theory (Springer, 1986).</span>
+                <span class="ref-desc">定理U3の核心である “Le Cam の補題” の正統派参照。</span>
+            </li>
+            <li class="ref-item">
+                <span class="ref-author">Tor Lattimore & Csaba Szepesvári,</span> <span class="ref-title">Bandit Algorithms (CUP, 2020).</span>
+                <span class="ref-desc">適応的データ収集と下界議論の参照元。</span>
+            </li>
+            <li class="ref-item">
+                <span class="ref-author">Emilie Kaufmann, et al.,</span> <span class="ref-title">“On the Complexity of Best-Arm Identification ...” (JMLR, 2016).</span>
+                <span class="ref-desc">適応的確率核の連鎖律と下界議論に直結。</span>
+            </li>
+        </ul>
+
+        <div class="ref-category-title">E. 量子インストゥルメント／測定の確率化</div>
+        <ul class="ref-list">
+            <li class="ref-item">
+                <span class="ref-author">E. B. Davies & J. T. Lewis,</span> <span class="ref-title">“An operational approach to quantum probability” (1970).</span>
+                <span class="ref-desc">量子測定を Instrument として扱う際の古典的基礎文献。</span>
+            </li>
+            <li class="ref-item">
+                <span class="ref-author">John Watrous,</span> <span class="ref-title">The Theory of Quantum Information (CUP, 2018).</span>
+                <span class="ref-desc">量子チャネル・測定の数学的定式化。</span>
+            </li>
+        </ul>
+    </div>
+
+    <div class="disclaimer-box">
+        <span class="disclaimer-title">【本監査レポートの性質について】</span>
+        <p>
+            本稿は、純粋数学的な真理探究ではなく、産業実装における「システムとしての説明責任（Accountability）」と「有限リソース下での検証可能性（Auditability）」を評価基準とした、工学的監査レポートです。数理モデルは、現実の運用リスクを最大限に可視化するために構成されています。
+        </p>
+    </div>
+
+    <div class="footer-nav">
+        <a href="https://www.ghostdriftresearch.com/" class="back-button">GHOSTDRIFT数理研究所へ戻る</a>
+    </div>
+</div>
+
+</body>
+</html>
